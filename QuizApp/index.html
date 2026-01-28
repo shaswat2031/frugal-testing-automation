@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Quiz App</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Chart.js for Result Analysis -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Landing Page Section -->
+        <div id="landing-page" class="screen active">
+            <h1>Welcome to the Quiz</h1>
+            <p>Select your preferences to start.</p>
+            
+            <form id="quiz-setup-form">
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <select id="category" required>
+                        <option value="" disabled selected>Select Category</option>
+                        <option value="general">General Knowledge</option>
+                        <option value="science">Science</option>
+                        <option value="history">History</option>
+                        <option value="technology">Technology</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" required>
+                        <option value="" disabled selected>Select Difficulty</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn primary-btn">Start Quiz</button>
+            </form>
+        </div>
+
+        <!-- Quiz Interface Section -->
+        <div id="quiz-interface" class="screen hidden">
+            <div class="quiz-header">
+                <div class="timer">
+                    Time Left: <span id="time-left">15</span>s
+                </div>
+                <div class="question-count">
+                    Question <span id="current-question-num">1</span> / <span id="total-questions">5</span>
+                </div>
+            </div>
+
+            <div class="question-container">
+                <h2 id="question-text">Question goes here?</h2>
+                <div id="options-container" class="options-grid">
+                    <!-- Options injected via JS -->
+                </div>
+            </div>
+
+            <div class="quiz-footer">
+                <button id="next-btn" class="btn secondary-btn" disabled>Next Question</button>
+            </div>
+        </div>
+
+        <!-- Result Analysis Section -->
+        <div id="result-page" class="screen hidden">
+            <h1>Quiz Completed!</h1>
+            
+            <div class="score-summary">
+                <div class="score-card">
+                    <h3>Your Score</h3>
+                    <p class="score-value"><span id="final-score">0</span> / <span id="total-score">100</span></p>
+                </div>
+                <div class="score-details">
+                    <p>Correct: <span id="correct-count">0</span></p>
+                    <p>Incorrect: <span id="incorrect-count">0</span></p>
+                </div>
+            </div>
+
+            <div class="charts-container">
+                <div class="chart-wrapper">
+                    <canvas id="scoreChart"></canvas>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="timeChart"></canvas>
+                </div>
+            </div>
+
+            <div class="result-breakdown">
+                <h3>Detailed Breakdown</h3>
+                <ul id="breakdown-list">
+                    <!-- Breakdown injected via JS -->
+                </ul>
+            </div>
+
+            <button onclick="location.reload()" class="btn primary-btn">Restart Quiz</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
